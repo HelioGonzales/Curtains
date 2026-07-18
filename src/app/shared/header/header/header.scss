@@ -1,0 +1,256 @@
+ .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.4rem 0;
+  background: transparent;
+  transition: background 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease;
+ }
+
+ .site-header.scrolled {
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(14px);
+  padding: 0.85rem 0;
+  box-shadow: 0 1px 0 var(--line);
+ }
+
+ .container-xl {
+  max-width: 1400px;
+  padding: 0 2rem;
+ }
+
+ .brand {
+  text-decoration: none;
+ }
+
+ .brand-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--ink);
+ }
+
+ .site-header:not(.scrolled) .brand-mark {
+  color: #fff;
+ }
+
+ .nav-main {
+  gap: 2.4rem;
+ }
+
+ .nav-link {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 400;
+  color: var(--ink-soft);
+  position: relative;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  transition: color var(--transition);
+ }
+
+ .site-header:not(.scrolled) .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+ }
+
+ .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--transition);
+ }
+
+ .nav-link:hover {
+  color: var(--ink);
+ }
+
+ .site-header:not(.scrolled) .nav-link:hover {
+  color: #fff;
+ }
+
+ .nav-link:hover::after {
+  width: 100%;
+ }
+
+ .lang-selector {
+  position: relative;
+ }
+
+ .lang-btn {
+  background: transparent;
+  border: 1px solid rgba(26, 26, 26, 0.25);
+  padding: 0.4rem 0.7rem;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all var(--transition);
+ }
+
+ .site-header:not(.scrolled) .lang-btn {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+ }
+
+ .lang-btn:hover {
+  border-color: var(--accent);
+ }
+
+ .lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  min-width: 160px;
+  border-radius: 4px;
+ }
+
+ .lang-option {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-align: left;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+ }
+
+ .lang-option:hover {
+  background: var(--bg);
+  color: var(--ink);
+ }
+
+ .lang-option.active {
+  color: var(--accent-deep);
+  font-weight: 500;
+ }
+
+ .flag {
+  font-size: 1rem;
+ }
+
+ .burger {
+  width: 28px;
+  height: 18px;
+  background: transparent;
+  border: 0;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+ }
+
+ .burger span,
+ .burger span::before,
+ .burger span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+ }
+
+ .site-header:not(.scrolled) .burger span,
+ .site-header:not(.scrolled) .burger span::before,
+ .site-header:not(.scrolled) .burger span::after {
+  background: #fff;
+ }
+
+ .burger span {
+  top: 8px;
+ }
+
+ .burger span::before {
+  top: -8px;
+ }
+
+ .burger span::after {
+  top: 8px;
+ }
+
+ .burger span.active {
+  background: transparent;
+ }
+
+ .burger span.active::before {
+  transform: translateY(8px) rotate(45deg);
+ }
+
+ .burger span.active::after {
+  transform: translateY(-8px) rotate(-45deg);
+ }
+
+ .mobile-menu {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: slideDown 0.4s ease;
+ }
+
+ @keyframes slideDown {
+  from {
+   opacity: 0;
+   transform: translateY(-10px);
+  }
+
+  to {
+   opacity: 1;
+   transform: translateY(0);
+  }
+ }
+
+ .mobile-link {
+  padding: 0.9rem 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+ }
+
+ .mobile-link:hover {
+  color: var(--accent-deep);
+ }
+
+ @media (max-width: 575px) {
+  .container-xl {
+   padding: 0 1.2rem;
+  }
+
+  .brand-mark {
+   font-size: 1.4rem;
+  }
+ }

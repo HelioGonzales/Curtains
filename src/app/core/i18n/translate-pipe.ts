@@ -1,10 +1,10 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
+import { I18nService } from './i18n';
 
-@Pipe({
-  name: 'translate',
-})
+@Pipe({ name: 't', standalone: true })
 export class TranslatePipe implements PipeTransform {
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  private i18n = inject(I18nService);
+  transform(path: string): string {
+    return this.i18n.t(path);
   }
 }

@@ -1,1 +1,54 @@
-<p>header works!</p>
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="container-xl d-flex align-items-center justify-content-between">
+    <a class="brand" (click)="goHome($event)" href="/">
+      <span class="brand-mark">VEIL</span>
+    </a>
+
+    <nav class="nav-main d-none d-lg-flex align-items-center">
+      @for (item of navItems; track item.section) {
+        <a (click)="onNav($event, item.section)" href="/" class="nav-link">
+          {{ item.labelKey | t }}
+        </a>
+      }
+    </nav>
+
+    <div class="d-flex align-items-center gap-3">
+      <div class="lang-selector" [class.open]="langOpen()">
+        <button class="lang-btn" (click)="langOpen.set(!langOpen())" aria-label="Language">
+          <span class="flag">{{ i18n.currentLang().flag }}</span>
+          <span class="code">{{ i18n.current() | uppercase }}</span>
+        </button>
+        @if (langOpen()) {
+          <ul class="lang-menu">
+            @for (lang of i18n.languages; track lang.code) {
+              <li>
+                <button
+                  class="lang-option"
+                  [class.active]="lang.code === i18n.current()"
+                  (click)="selectLang(lang.code)"
+                >
+                  <span class="flag">{{ lang.flag }}</span>
+                  <span>{{ lang.label }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button class="burger d-lg-none" (click)="mobileOpen.set(!mobileOpen())" aria-label="Menu">
+        <span [class.active]="mobileOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  @if (mobileOpen()) {
+    <div class="mobile-menu d-lg-none">
+      @for (item of navItems; track item.section) {
+        <a (click)="onNav($event, item.section)" href="/" class="mobile-link">
+          {{ item.labelKey | t }}
+        </a>
+      }
+    </div>
+  }
+</header>

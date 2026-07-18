@@ -1,0 +1,365 @@
+.container-xl {
+ max-width: 1400px;
+ padding: 0 2rem;
+ margin: 0 auto;
+}
+
+@media (max-width: 575px) {
+ .container-xl {
+  padding: 0 1.2rem;
+ }
+}
+
+.catalog-page {
+ padding-top: 80px;
+}
+
+.catalog-hero {
+ padding: 5rem 0 3rem;
+ text-align: center;
+ background: var(--surface);
+}
+
+.catalog-title {
+ font-size: clamp(2.2rem, 5vw, 3.6rem);
+ margin: 1rem 0 1.2rem;
+}
+
+.catalog-sub {
+ color: var(--ink-soft);
+ max-width: 560px;
+ margin: 0 auto;
+ font-size: 1.05rem;
+}
+
+.filters-wrap {
+ padding: 2.5rem 0 1rem;
+ background: var(--surface);
+ border-bottom: 1px solid var(--line);
+}
+
+.filters {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 0.6rem;
+}
+
+.filter-btn {
+ background: transparent;
+ border: 1px solid var(--line);
+ border-radius: 999px;
+ padding: 0.6rem 1.6rem;
+ font-size: 0.75rem;
+ text-transform: uppercase;
+ letter-spacing: 0.14em;
+ color: var(--ink-soft);
+ cursor: pointer;
+ transition: all var(--transition);
+}
+
+.filter-btn:hover {
+ border-color: var(--accent);
+ color: var(--ink);
+}
+
+.filter-btn.active {
+ background: var(--ink);
+ border-color: var(--ink);
+ color: #fff;
+}
+
+.products-section {
+ padding: 4rem 0 6rem;
+}
+
+.product-card {
+ background: var(--surface);
+ border: 1px solid var(--line);
+ border-radius: var(--radius-md);
+ overflow: hidden;
+ height: 100%;
+ display: flex;
+ flex-direction: column;
+ transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.product-card:hover {
+ transform: translateY(-6px);
+ box-shadow: var(--shadow-hover);
+}
+
+.product-img-wrap {
+ aspect-ratio: 4 / 3;
+ overflow: hidden;
+ position: relative;
+}
+
+.product-img-wrap img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-img-wrap img {
+ transform: scale(1.08);
+}
+
+.product-cat-badge {
+ position: absolute;
+ top: 1rem;
+ left: 1rem;
+ background: rgba(255, 255, 255, 0.92);
+ padding: 0.35rem 0.8rem;
+ font-size: 0.65rem;
+ text-transform: uppercase;
+ letter-spacing: 0.16em;
+ color: var(--accent-deep);
+ border-radius: 2px;
+ font-weight: 500;
+}
+
+.product-body {
+ padding: 1.8rem;
+ display: flex;
+ flex-direction: column;
+ flex: 1;
+}
+
+.product-name {
+ font-size: 1.5rem;
+ margin-bottom: 0.7rem;
+}
+
+.product-desc {
+ font-size: 0.92rem;
+ color: var(--ink-soft);
+ line-height: 1.65;
+ margin-bottom: 1.4rem;
+}
+
+.product-specs {
+ border-top: 1px solid var(--line);
+ padding-top: 1.2rem;
+ margin-bottom: 1.6rem;
+ display: flex;
+ flex-direction: column;
+ gap: 0.55rem;
+}
+
+.spec-row {
+ display: flex;
+ justify-content: space-between;
+ gap: 1rem;
+ font-size: 0.82rem;
+}
+
+.spec-key {
+ color: var(--muted);
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ font-size: 0.7rem;
+}
+
+.spec-val {
+ color: var(--ink);
+ text-align: right;
+}
+
+.product-actions {
+ margin-top: auto;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 1rem;
+}
+
+.product-actions .btn-lux {
+ width: 100%;
+}
+
+.link-contact {
+ font-size: 0.72rem;
+ text-transform: uppercase;
+ letter-spacing: 0.18em;
+ color: var(--accent-deep);
+ cursor: pointer;
+ border-bottom: 1px solid transparent;
+}
+
+.link-contact:hover {
+ border-bottom-color: var(--accent);
+}
+
+.empty-state {
+ text-align: center;
+ padding: 4rem;
+ color: var(--muted);
+}
+
+/* ===== Modal ===== */
+.modal-backdrop-custom {
+ position: fixed;
+ inset: 0;
+ z-index: 2000;
+ background: rgba(26, 26, 26, 0.55);
+ backdrop-filter: blur(6px);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 1.5rem;
+ animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+ from {
+  opacity: 0;
+ }
+
+ to {
+  opacity: 1;
+ }
+}
+
+.modal-card {
+ background: var(--surface);
+ border-radius: var(--radius-md);
+ max-width: 520px;
+ width: 100%;
+ padding: 2.5rem;
+ position: relative;
+ box-shadow: var(--shadow-hover);
+ animation: modalUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+ max-height: 90vh;
+ overflow-y: auto;
+}
+
+@keyframes modalUp {
+ from {
+  opacity: 0;
+  transform: translateY(24px);
+ }
+
+ to {
+  opacity: 1;
+  transform: translateY(0);
+ }
+}
+
+.modal-close {
+ position: absolute;
+ top: 1rem;
+ right: 1.2rem;
+ background: transparent;
+ border: 0;
+ font-size: 1.8rem;
+ color: var(--muted);
+ cursor: pointer;
+ line-height: 1;
+}
+
+.modal-close:hover {
+ color: var(--ink);
+}
+
+.modal-title {
+ font-size: 1.8rem;
+ margin: 0.6rem 0 0.8rem;
+}
+
+.modal-body-text {
+ color: var(--ink-soft);
+ font-size: 0.95rem;
+ margin-bottom: 1.5rem;
+}
+
+.modal-product {
+ background: var(--bg);
+ padding: 0.8rem 1rem;
+ border-radius: 4px;
+ margin-bottom: 1.5rem;
+ display: flex;
+ flex-direction: column;
+ gap: 0.2rem;
+}
+
+.mp-label {
+ font-size: 0.68rem;
+ text-transform: uppercase;
+ letter-spacing: 0.16em;
+ color: var(--muted);
+}
+
+.mp-name {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 1.2rem;
+ color: var(--ink);
+}
+
+.modal-form .field {
+ margin-bottom: 1.2rem;
+}
+
+.modal-form .field label {
+ display: block;
+ font-size: 0.7rem;
+ text-transform: uppercase;
+ letter-spacing: 0.16em;
+ color: var(--muted);
+ margin-bottom: 0.5rem;
+ font-weight: 500;
+}
+
+.modal-form .field input,
+.modal-form .field textarea {
+ width: 100%;
+ border: 0;
+ border-bottom: 1px solid var(--line);
+ background: transparent;
+ padding: 0.6rem 0;
+ font-family: 'Inter', sans-serif;
+ font-size: 0.95rem;
+ color: var(--ink);
+ transition: border-color var(--transition);
+ resize: vertical;
+}
+
+.modal-form .field input:focus,
+.modal-form .field textarea:focus {
+ outline: none;
+ border-bottom-color: var(--accent);
+}
+
+.modal-form .btn-lux {
+ width: 100%;
+}
+
+.modal-form .btn-lux:disabled {
+ opacity: 0.6;
+ cursor: wait;
+}
+
+.form-msg {
+ margin-top: 1rem;
+ font-size: 0.88rem;
+ padding: 0.7rem;
+ border-radius: 4px;
+}
+
+.form-msg.success {
+ color: var(--success);
+ background: rgba(90, 122, 90, 0.08);
+}
+
+.form-msg.error {
+ color: var(--error);
+ background: rgba(160, 74, 74, 0.08);
+}
+
+@media (max-width: 575px) {
+ .modal-card {
+  padding: 1.8rem;
+ }
+}
+

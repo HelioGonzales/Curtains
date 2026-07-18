@@ -1,1 +1,134 @@
-<p>catalog works!</p>
+selector: 'app-catalog', standalone: true, imports: [CommonModule, FormsModule, TranslatePipe,
+RevealDirective], template: `
+<main class="catalog-page">
+  <section class="catalog-hero">
+    <div class="container-xl">
+      <span class="eyebrow" appReveal>{{ 'catalog.eyebrow' | t }}</span>
+      <h1 class="catalog-title" appReveal>{{ 'catalog.title' | t }}</h1>
+      <p class="catalog-sub" appReveal>{{ 'catalog.subtitle' | t }}</p>
+    </div>
+  </section>
+
+  <section class="filters-wrap">
+    <div class="container-xl">
+      <div class="filters" appReveal>
+        @for (f of filters; track f.value) {
+          <button
+            class="filter-btn"
+            [class.active]="active() === f.value"
+            (click)="setFilter(f.value)"
+          >
+            {{ f.labelKey | t }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <div class="container-xl">
+      <div class="row g-4">
+        @for (p of filtered(); track p.id) {
+          <div class="col-md-6 col-lg-4">
+            <article class="product-card" appReveal>
+              <div class="product-img-wrap">
+                <img [src]="p.image" [alt]="p.name" loading="lazy" />
+                <span class="product-cat-badge">{{
+                  'categories.items.' + p.category + '.title' | t
+                }}</span>
+              </div>
+              <div class="product-body">
+                <h3 class="product-name">{{ p.name }}</h3>
+                <p class="product-desc">{{ p.description }}</p>
+                <div class="product-specs">
+                  <div class="spec-row">
+                    <span class="spec-key">{{ 'catalog.specMaterial' | t }}</span
+                    ><span class="spec-val">{{ p.specs.material }}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">{{ 'catalog.specOpacity' | t }}</span
+                    ><span class="spec-val">{{ p.specs.opacity }}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">{{ 'catalog.specControl' | t }}</span
+                    ><span class="spec-val">{{ p.specs.control }}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">{{ 'catalog.specUse' | t }}</span
+                    ><span class="spec-val">{{ p.specs.useCase }}</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-lux" (click)="openQuote(p)">{{ 'catalog.quote' | t }}</button>
+                  <a class="link-contact" (click)="goContact($event)" href="/">{{
+                    'catalog.contactLink' | t
+                  }}</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        } @empty {
+          <p class="empty-state">—</p>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Quote Modal ===== -->
+@if (modalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeQuote()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeQuote()" aria-label="Close">&times;</button>
+      <span class="eyebrow">{{ 'catalog.modalTitle' | t }}</span>
+      <h3 class="modal-title">{{ 'catalog.modalTitle' | t }}</h3>
+      <p class="modal-body-text">{{ 'catalog.modalBody' | t }}</p>
+      @if (selectedProduct()) {
+        <div class="modal-product">
+          <span class="mp-label">{{ 'catalog.productLabel' | t }}</span>
+          <span class="mp-name">{{ selectedProduct()!.name }}</span>
+        </div>
+      }
+      <form (ngSubmit)="submitQuote()" #qf="ngForm" class="modal-form">
+        <div class="field">
+          <label>{{ 'contact.name' | t }}</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="quoteForm.name"
+            required
+            [placeholder]="'contact.namePlaceholder' | t"
+          />
+        </div>
+        <div class="field">
+          <label>{{ 'contact.email' | t }}</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="quoteForm.email"
+            required
+            [placeholder]="'contact.emailPlaceholder' | t"
+          />
+        </div>
+        <div class="field">
+          <label>{{ 'contact.message' | t }}</label>
+          <textarea
+            name="message"
+            rows="3"
+            [(ngModel)]="quoteForm.message"
+            [placeholder]="'contact.messagePlaceholder' | t"
+          ></textarea>
+        </div>
+        <button type="submit" class="btn-lux" [disabled]="sending()">
+          {{ sending() ? ('contact.sending' | t) : ('catalog.quote' | t) }}
+        </button>
+        @if (result() === 'success') {
+          <p class="form-msg success">{{ 'contact.success' | t }}</p>
+        }
+        @if (result() === 'error') {
+          <p class="form-msg error">{{ 'contact.error' | t }}</p>
+        }
+      </form>
+    </div>
+  </div>
+}

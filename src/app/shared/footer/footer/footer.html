@@ -1,1 +1,67 @@
-<p>footer works!</p>
+<footer class="site-footer">
+  <div class="container-xl">
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <div class="brand-mark">VEIL</div>
+        <p class="tagline">{{ 'footer.tagline' | t }}</p>
+        <div class="socials">
+          @for (s of socials; track s.name) {
+            <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.name">
+              <span [innerHTML]="s.icon"></span>
+            </a>
+          }
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="foot-title">{{ 'nav.products' | t }}</h6>
+        <ul class="foot-links">
+          <li>
+            <a (click)="go($event, 'categories')" href="/">{{
+              'categories.items.roller.title' | t
+            }}</a>
+          </li>
+          <li>
+            <a (click)="go($event, 'categories')" href="/">{{
+              'categories.items.blackout.title' | t
+            }}</a>
+          </li>
+          <li>
+            <a (click)="go($event, 'categories')" href="/">{{
+              'categories.items.traditional.title' | t
+            }}</a>
+          </li>
+          <li>
+            <a (click)="go($event, 'categories')" href="/">{{
+              'categories.items.motorized.title' | t
+            }}</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="foot-title">{{ 'nav.contact' | t }}</h6>
+        <ul class="foot-links">
+          <li>
+            <a (click)="go($event, 'contact')" href="/">{{ 'nav.contact' | t }}</a>
+          </li>
+          <li><a href="mailto:hello@veil.studio">hello@veil.studio</a></li>
+          <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-lg-2">
+        <h6 class="foot-title">{{ 'footer.privacy' | t }}</h6>
+        <ul class="foot-links">
+          <li>
+            <a href="/">{{ 'footer.privacy' | t }}</a>
+          </li>
+          <li>
+            <a href="/">{{ 'footer.terms' | t }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {{ year }} VEIL. {{ 'footer.legal' | t }}</span>
+      <span class="credits">{{ 'footer.credits' | t }}</span>
+    </div>
+  </div>
+</footer>

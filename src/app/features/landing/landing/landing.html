@@ -1,1 +1,149 @@
-<p>landing works!</p>
+<main>
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">{{ 'hero.eyebrow' | t }}</span>
+      <h1 class="display-headline hero-title">{{ 'hero.title' | t }}</h1>
+      <p class="hero-subtitle">{{ 'hero.subtitle' | t }}</p>
+      <button class="btn-lux hero-cta" (click)="goToContact($event)">{{ 'hero.cta' | t }}</button>
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section-pad about">
+    <div class="container-xl">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="eyebrow" appReveal>{{ 'about.eyebrow' | t }}</span>
+          <h2 class="about-title" appReveal>{{ 'about.title' | t }}</h2>
+        </div>
+        <div class="col-lg-7">
+          <p class="about-body" appReveal>{{ 'about.body' | t }}</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        @for (s of stats; track s.key) {
+          <div class="stat" appReveal>
+            <div class="stat-num">{{ s.value }}</div>
+            <div class="stat-label">{{ s.key | t }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section id="categories" class="section-pad categories">
+    <div class="container-xl">
+      <div class="section-head">
+        <span class="eyebrow" appReveal>{{ 'categories.eyebrow' | t }}</span>
+        <h2 class="section-title" appReveal>{{ 'categories.title' | t }}</h2>
+        <p class="section-sub" appReveal>{{ 'categories.subtitle' | t }}</p>
+      </div>
+      <div class="row g-4">
+        @for (cat of categoryCards; track cat.key; let i = $index) {
+          <div class="col-md-6 col-lg-3">
+            <article class="cat-card" appReveal [style.animation-delay]="i * 80 + 'ms'">
+              <div class="cat-img-wrap">
+                <img
+                  [src]="cat.image"
+                  [alt]="'categories.items.' + cat.key + '.title' | t"
+                  loading="lazy"
+                />
+              </div>
+              <div class="cat-body">
+                <h3 class="cat-title">{{ 'categories.items.' + cat.key + '.title' | t }}</h3>
+                <p class="cat-desc">{{ 'categories.items.' + cat.key + '.desc' | t }}</p>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+      <div class="cat-cta" appReveal>
+        <a routerLink="/productos" class="btn-lux">{{ 'categories.viewCatalog' | t }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section-pad gallery">
+    <div class="container-xl">
+      <div class="section-head">
+        <span class="eyebrow" appReveal>{{ 'gallery.eyebrow' | t }}</span>
+        <h2 class="section-title" appReveal>{{ 'gallery.title' | t }}</h2>
+        <p class="section-sub" appReveal>{{ 'gallery.subtitle' | t }}</p>
+      </div>
+      <div class="gallery-grid">
+        @for (g of galleryItems; track g.image; let i = $index) {
+          <figure class="gallery-item" [class.tall]="i % 5 === 0 || i % 5 === 3" appReveal>
+            <img [src]="g.image" [alt]="g.title" loading="lazy" />
+            <figcaption class="gallery-cap">
+              <span class="cap-title">{{ g.title }}</span>
+              <span class="cap-place">{{ g.place }}</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section-pad contact">
+    <div class="container-xl">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <span class="eyebrow" appReveal>{{ 'contact.eyebrow' | t }}</span>
+          <h2 class="section-title" appReveal>{{ 'contact.title' | t }}</h2>
+          <p class="section-sub" appReveal>{{ 'contact.subtitle' | t }}</p>
+        </div>
+        <div class="col-lg-7">
+          <form class="contact-form" (ngSubmit)="submit()" #f="ngForm" appReveal>
+            <div class="field">
+              <label>{{ 'contact.name' | t }}</label>
+              <input
+                type="text"
+                name="name"
+                [(ngModel)]="form.name"
+                required
+                [placeholder]="'contact.namePlaceholder' | t"
+              />
+            </div>
+            <div class="field">
+              <label>{{ 'contact.email' | t }}</label>
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="form.email"
+                required
+                [placeholder]="'contact.emailPlaceholder' | t"
+              />
+            </div>
+            <div class="field">
+              <label>{{ 'contact.message' | t }}</label>
+              <textarea
+                name="message"
+                rows="5"
+                [(ngModel)]="form.message"
+                required
+                [placeholder]="'contact.messagePlaceholder' | t"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-lux" [disabled]="sending()">
+              {{ sending() ? ('contact.sending' | t) : ('contact.submit' | t) }}
+            </button>
+            @if (result() === 'success') {
+              <p class="form-msg success">{{ 'contact.success' | t }}</p>
+            }
+            @if (result() === 'error') {
+              <p class="form-msg error">{{ 'contact.error' | t }}</p>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
