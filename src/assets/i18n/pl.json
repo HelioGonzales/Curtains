@@ -1,0 +1,93 @@
+{
+  "brand": "VEIL",
+  "nav": {
+    "home": "Strona główna",
+    "about": "O nas",
+    "products": "Produkty",
+    "gallery": "Galeria",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Zasłony Premium",
+    "title": "Zasłony, które definiują przestrzeń",
+    "subtitle": "Rzemiosło najwyższej klasy dla rezydencji i hoteli. Światło, intymność i elegancja w każdym detalu.",
+    "cta": "Skontaktuj się z nami"
+  },
+  "about": {
+    "eyebrow": "O nas",
+    "title": "Doświadczenie w projektach mieszkalnych i hotelowych",
+    "body": "Od ponad dwóch dekad tworzymy rozwiązania okienne dla najbardziej wymagających klientów. Nasze realizacje zdobią luksusowe apartamenty, butikowe hotele i rezydencje w całej Europie. Każdy projekt traktujemy indywidualnie — od pomiaru, przez dobór tkanin, po precyzyjny montaż.",
+    "stat1": "Lata doświadczenia",
+    "stat2": "Zrealizowanych projektów",
+    "stat3": "Hoteli i rezydencji",
+    "stat4": "Kraje"
+  },
+  "categories": {
+    "eyebrow": "Kategorie produktów",
+    "title": "Typy zasłon dla każdego wnętrza",
+    "subtitle": "Eksploruj nasze kolekcje. Każda z nich zaprojektowana z myślą o innej atmosferze i funkcji.",
+    "viewCatalog": "Zobacz pełny katalog",
+    "items": {
+      "roller": {
+        "title": "Rolety",
+        "desc": "Minimalistyczna elegancja i pełna kontrola światła. Idealne do nowoczesnych przestrzeni."
+      },
+      "blackout": {
+        "title": "Zasłony Blackout",
+        "desc": "Całkowita ciemność i intymność. Stworzone dla sypialni i sal konferencyjnych."
+      },
+      "traditional": {
+        "title": "Zasłony tradycyjne",
+        "desc": "Klasyczna tkana elegancja, która dodaje ciepła i charakteru każdemu pomieszczeniu."
+      },
+      "motorized": {
+        "title": "Zasłony zmotoryzowane",
+        "desc": "Inteligentna automatyka i dyskretne sterowanie. Luksus w zasięgu jednego kliknięcia."
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "Galeria",
+    "title": "Realizacje w hotelach i rezydencjach",
+    "subtitle": "Wybrane projekty, w których nasze zasłony stały się częścią wyjątkowych wnętrz."
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Porozmawiajmy o Twoim projekcie",
+    "subtitle": "Wypełnij formularz, a nasz doradca skontaktuje się z Tobą w ciągu 24 godzin.",
+    "name": "Imię i nazwisko",
+    "namePlaceholder": "Jan Kowalski",
+    "email": "Adres e-mail",
+    "emailPlaceholder": "jan@example.com",
+    "message": "Wiadomość",
+    "messagePlaceholder": "Opisz swój projekt...",
+    "submit": "Wyślij wiadomość",
+    "sending": "Wysyłanie...",
+    "success": "Dziękujemy! Wiadomość została wysłana.",
+    "error": "Wystąpił błąd. Spróbuj ponownie."
+  },
+  "catalog": {
+    "eyebrow": "Pełny katalog",
+    "title": "Nasza kolekcja zasłon",
+    "subtitle": "Przeglądaj wszystkie produkty według kategorii.",
+    "filterAll": "Wszystkie",
+    "quote": "Poproś o wycenę",
+    "contactLink": "Przejdź do kontaktu",
+    "specs": "Specyfikacja",
+    "specMaterial": "Materiał",
+    "specOpacity": "Przepuszczalność",
+    "specControl": "Sterowanie",
+    "specUse": "Zastosowanie",
+    "modalTitle": "Poproś o wycenę",
+    "modalBody": "Wypełnij formularz, a przygotujemy indywidualną ofertę dla tego produktu.",
+    "productLabel": "Produkt",
+    "close": "Zamknij"
+  },
+  "footer": {
+    "tagline": "Zasłony premium dla wymagających przestrzeni.",
+    "legal": "Wszystkie prawa zastrzeżone.",
+    "privacy": "Polityka prywatności",
+    "terms": "Regulamin",
+    "credits": "Zaprojektowane z pasją do detalu."
+  }
+}
