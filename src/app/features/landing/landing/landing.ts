@@ -8,6 +8,11 @@ import { ScrollService } from '../../../core/services/scroll';
 import { ContactService } from '../../../core/services/contact';
 import { RevealDirective } from '../../../shared/reveal';
 
+interface StatItem {
+  key: string;
+  value: string;
+}
+
 interface CategoryCard {
   key: 'roller' | 'blackout' | 'traditional' | 'motorized';
   image: string;
@@ -26,7 +31,6 @@ interface GalleryItem {
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss']
 })
-
 export class LandingComponent {
   protected i18n = inject(I18nService);
   private scroll = inject(ScrollService);
@@ -37,13 +41,15 @@ export class LandingComponent {
 
   form = { name: '', email: '', message: '' };
 
-  stats = [
+  // Corregido: Llaves directas alineadas con el archivo JSON
+  stats: StatItem[] = [
     { key: 'about.stat1', value: '20+' },
     { key: 'about.stat2', value: '850+' },
     { key: 'about.stat3', value: '120+' },
     { key: 'about.stat4', value: '14' },
   ];
 
+  // Corregido: Claves de categorías listas para interpolación dinámica
   categoryCards: CategoryCard[] = [
     { key: 'roller', image: 'https://images.pexels.com/photos/6585598/pexels-photo-6585598.jpeg?auto=compress&cs=tinysrgb&w=800' },
     { key: 'blackout', image: 'https://images.pexels.com/photos/6444/pencil-typography-black-design.jpg?auto=compress&cs=tinysrgb&w=800' },

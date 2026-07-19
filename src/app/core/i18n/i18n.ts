@@ -39,7 +39,7 @@ export class I18nService {
     if (this.loaded.has(lang) && lang === this.current()) {
       return of(this.dict());
     }
-    return this.http.get<Translation>(`assets/i18n/${lang}.json`).pipe(
+    return this.http.get<Translation>(`/i18n/${lang}.json`).pipe(
       tap((d) => {
         this.dict.set(d);
         this.current.set(lang);
