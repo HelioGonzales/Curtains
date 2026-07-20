@@ -16,7 +16,7 @@ type Filter = ProductCategory | 'all';
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe, RevealDirective],
   templateUrl: './catalog.html',
-  styleUrls: ['./catalog.html'] 
+  styleUrls: ['./catalog.scss'] 
 })
 
 

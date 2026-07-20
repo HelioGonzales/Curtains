@@ -10,26 +10,63 @@
  }
 }
 
-.catalog-page {
- padding-top: 80px;
-}
+// .catalog-page {
+//  padding-top: 80px;
+// }
 
+// .catalog-hero {
+//  padding: 5rem 0 3rem;
+//  text-align: center;
+//  background: var(--surface);
+// }
+
+// .catalog-title {
+//  font-size: clamp(2.2rem, 5vw, 3.6rem);
+//  margin: 1rem 0 1.2rem;
+// }
+
+// .catalog-sub {
+//  color: var(--ink-soft);
+//  max-width: 560px;
+//  margin: 0 auto;
+//  font-size: 1.05rem;
+// }
+
+/* ===== CATALOG HERO CON IMAGEN PREMIUM ===== */
 .catalog-hero {
- padding: 5rem 0 3rem;
+ position: relative;
+ padding: 10rem 0 6rem; // Más espaciado arriba para darle aire al header transparente
  text-align: center;
- background: var(--surface);
-}
 
-.catalog-title {
- font-size: clamp(2.2rem, 5vw, 3.6rem);
- margin: 1rem 0 1.2rem;
-}
+ // Usamos la misma imagen sofisticada de la landing page
+ background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+  url('https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=1920.com') center/cover no-repeat;
 
-.catalog-sub {
- color: var(--ink-soft);
- max-width: 560px;
- margin: 0 auto;
- font-size: 1.05rem;
+ color: #ffffff; // Forzamos a que todos los textos sean blancos
+
+ .catalog-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #ffffff;
+ }
+
+ .catalog-sub {
+  font-family: 'Inter', sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.85); // Blanco sutilmente difuminado
+ }
+
+ .eyebrow {
+  color: #9A7B56; // Mantenemos tu color acento bronce/taupe para la cejilla
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  display: block;
+ }
 }
 
 .filters-wrap {
