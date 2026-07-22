@@ -1,5 +1,5 @@
-import { Component, inject, signal, HostListener, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, signal, HostListener, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common'; // <-- Importa isPlatformBrowser
 import { Router } from '@angular/router';
 import { I18nService, LangCode } from '../../../core/i18n/i18n';
 import { TranslatePipe } from '../../../core/i18n/translate-pipe';
@@ -21,8 +21,10 @@ export class HeaderComponent implements OnInit {
   protected i18n = inject(I18nService);
   private scroll = inject(ScrollService);
   private router = inject(Router);
+  private platformId = inject(PLATFORM_ID); // <-- Inyectamos el ID de plataforma
 
-  scrolled = signal(false);
+  // CORREGIDO: Inicializamos en false para evitar el error NG0100 de SSR
+  scrolled = signal(false); 
   langOpen = signal(false);
   mobileOpen = signal(false);
 
@@ -35,37 +37,40 @@ export class HeaderComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.onScroll();
+    // Solo ejecutamos el cálculo inicial si estamos en el navegador
+    if (isPlatformBrowser(this.platformId)) {
+      this.onScroll();
+    }
   }
 
   @HostListener('window:scroll')
   onScroll(): void {
-    this.scrolled.set(window.scrollY > 40);
+    // CORREGIDO: Protegemos contra el error "window is not defined"
+    if (isPlatformBrowser(this.platformId)) {
+      this.scrolled.set(window.scrollY > 40);
+    }
   }
 
   @HostListener('document:click', ['$event'])
   onDocClick(e: MouseEvent): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     const t = e.target as HTMLElement;
     if (!t.closest('.lang-selector')) this.langOpen.set(false);
   }
 
-  // CORREGIDO: Navegación inteligente inteligente que detecta si estás en /productos
   onNav(event: Event, section: SectionId): void {
     event.preventDefault();
     this.mobileOpen.set(false);
 
     if (this.router.url !== '/') {
-      // Si está en el catálogo, viaja a la raíz y luego ejecuta el scroll suave
       this.router.navigate(['/']).then(() => {
         setTimeout(() => this.scroll.scrollToSection(section), 100);
       });
     } else {
-      // Si ya está en la landing, hace el scroll directo
       this.scroll.scrollToSection(section);
     }
   }
 
-  // CORREGIDO: Retorno seguro al inicio
   goHome(event: Event): void {
     event.preventDefault();
     if (this.router.url !== '/') {
@@ -75,7 +80,6 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  // CORREGIDO: Se agregó el .subscribe() indispensable para activar la traducción
   selectLang(code: LangCode): void {
     this.langOpen.set(false);
     this.i18n.use(code).subscribe({
