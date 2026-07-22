@@ -1,5 +1,5 @@
 {
-  "brand": "VEIL",
+  "brand": "CURTAINS",
   "nav": {
     "home": "Strona główna",
     "about": "O nas",
@@ -56,9 +56,9 @@
     "title": "Porozmawiajmy o Twoim projekcie",
     "subtitle": "Wypełnij formularz, a nasz doradca skontaktuje się z Tobą w ciągu 24 godzin.",
     "name": "Imię i nazwisko",
-    "namePlaceholder": "Jan Kowalski",
+    "namePlaceholder": "Tomasz Majewski",
     "email": "Adres e-mail",
-    "emailPlaceholder": "jan@example.com",
+    "emailPlaceholder": "tom@example.com",
     "message": "Wiadomość",
     "messagePlaceholder": "Opisz swój projekt...",
     "submit": "Wyślij wiadomość",

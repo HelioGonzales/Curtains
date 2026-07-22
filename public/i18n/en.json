@@ -1,5 +1,5 @@
 {
-  "brand": "VEIL",
+  "brand": "CURTAINS",
   "nav": { "home": "Home", "about": "About", "products": "Products", "gallery": "Gallery", "contact": "Contact" },
   "hero": { "eyebrow": "Premium Curtains", "title": "Curtains that define the space", "subtitle": "Finest craftsmanship for residences and hotels. Light, intimacy and elegance in every detail.", "cta": "Get in touch" },
   "about": { "eyebrow": "About us", "title": "Experience in residential and hotel projects", "body": "For over two decades we have created window solutions for the most demanding clients. Our installations grace luxury apartments, boutique hotels and residences across Europe. Every project is treated individually — from measurement, through fabric selection, to precise installation.", "stat1": "Years of experience", "stat2": "Completed projects", "stat3": "Hotels and residences", "stat4": "Countries" },
