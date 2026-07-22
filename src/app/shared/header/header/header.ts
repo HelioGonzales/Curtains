@@ -17,7 +17,6 @@ interface NavItem {
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
-
 export class HeaderComponent implements OnInit {
   protected i18n = inject(I18nService);
   private scroll = inject(ScrollService);
@@ -50,20 +49,38 @@ export class HeaderComponent implements OnInit {
     if (!t.closest('.lang-selector')) this.langOpen.set(false);
   }
 
+  // CORREGIDO: Navegación inteligente inteligente que detecta si estás en /productos
   onNav(event: Event, section: SectionId): void {
     event.preventDefault();
     this.mobileOpen.set(false);
-    this.scroll.scrollToSection(section);
+
+    if (this.router.url !== '/') {
+      // Si está en el catálogo, viaja a la raíz y luego ejecuta el scroll suave
+      this.router.navigate(['/']).then(() => {
+        setTimeout(() => this.scroll.scrollToSection(section), 100);
+      });
+    } else {
+      // Si ya está en la landing, hace el scroll directo
+      this.scroll.scrollToSection(section);
+    }
   }
 
+  // CORREGIDO: Retorno seguro al inicio
   goHome(event: Event): void {
     event.preventDefault();
-    this.scroll.scrollToSection('hero');
+    if (this.router.url !== '/') {
+      this.router.navigate(['/']);
+    } else {
+      this.scroll.scrollToSection('hero');
+    }
   }
 
+  // CORREGIDO: Se agregó el .subscribe() indispensable para activar la traducción
   selectLang(code: LangCode): void {
     this.langOpen.set(false);
-    this.i18n.use(code);
+    this.i18n.use(code).subscribe({
+      error: (err) => console.error(`Error cargando el idioma ${code}:`, err)
+    });
   }
 
   protected get currentUrl() { return this.router.url; }
